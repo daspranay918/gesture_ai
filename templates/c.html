@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maths Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-size: cover; 
+            background-position: center; /* Centers the image */
+    background-repeat: no-repeat; /* Prevents repeating */
+    height: 100vh; /* Full screen height */
+    margin: 0;
+            background-image: url("https://img.freepik.com/free-vector/background-pixel-rain-abstract_23-2148374183.jpg?t=st=1741770150~exp=1741773750~hmac=002ef25b19afae76b70b58f6eb219921d4e61aa574746ab8f7d10fad68b45af4&w=1380");
+        }
+        .quiz-container {
+            width: 50%;
+            margin: auto;
+            padding: 20px;
+            background: #98cfd4;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin-top: 50px;
+        }
+        .options button {
+            display: block;
+            width: 100%;
+            margin: 10px 0;
+            padding: 10px;
+            font-size: 18px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .correct {
+            background-color: rgb(46, 231, 46);
+        }
+        .wrong {
+            background-color:rgb(248, 89, 89);
+        }
+        .next-btn {
+            display: none;
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 5px;
+            background-color: blue;
+            color: white;
+        }
+        .result {
+            display: none;
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        .medal {
+            width: 500px;
+    margin-left: 500px;
+    height: 500px;
+    margin-top: 80px;
+            display: none;
+        }
+        .back-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: background 0.3s ease;
+}
+
+.back-button:hover {
+    background-color: #0056b3;
+}
+    </style>
+</head>
+<body>
+    <a href="/return" class="back-button">Return</a>
+
+    <div class="quiz-container" id="quiz">
+        <h1>Maths Quiz</h1>
+        <p id="question">Question will appear here</p>
+        <div class="options" id="options"></div>
+        <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Next</button>
+    </div>
+    <div class="result" id="result"></div>
+    <img id="medal" class="medal" src="" alt="Medal">
+    <script>
+        const questions = [
+        { question: "Solve: 2x + 5 = 15. Find x.", options: [4, 5, 6, 7], answer: 5 },
+    { question: "Factorize: x² - 9", options: ["(x-3)(x+3)", "(x-9)(x+9)", "(x-3)(x-3)", "(x+9)(x+9)"], answer: "(x-3)(x+3)" },
+    { question: "Find the value of 5³.", options: [100, 120, 125, 150], answer: 125 },
+    { question: "Solve: (144)^(1/2)", options: [10, 11, 12, 13], answer: 12 },
+    { question: "Find the HCF of 36 and 60.", options: [6, 10, 12, 18], answer: 12 },
+    { question: "If x = 2, evaluate 3x² - 5x + 4.", options: [4, 6, 8, 10], answer: 8 },
+    { question: "The sum of angles in a triangle is?", options: [90, 120, 180, 360], answer: 180 },
+    { question: "A shopkeeper sells an item for ₹240 after a 20% discount. What was the original price?", options: [250, 280, 300, 320], answer: 300 },
+    { question: "Find the area of a circle with radius 7 cm (Use π = 3.14).", options: [125.6, 138.6, 144.2, 153.86], answer: 153.86 },
+    { question: "Convert 0.75 into a fraction.", options: ["3/4", "2/3", "1/2", "5/6"], answer: "3/4" },
+    { question: "Solve: (5x - 3) = 2x + 9. Find x.", options: [3, 4, 5, 6], answer: 4 },
+    { question: "Find the perimeter of a rectangle with length 12 cm and breadth 5 cm.", options: [30, 34, 36, 40], answer: 34 },
+    { question: "Find the simple interest on ₹5000 for 3 years at 6% per annum.", options: [800, 900, 1000, 1100], answer: 900 },
+    { question: "A train travels 240 km in 4 hours. Find its speed.", options: [50, 55, 60, 65], answer: 60 },
+    { question: "A bag contains 3 red, 4 blue, and 5 green balls. What is the probability of picking a red ball?", options: ["1/3", "1/4", "3/12", "3/10"], answer: "1/4" },
+    { question: "What is 15% of ₹1200?", options: [160, 170, 180, 190], answer: 180 },
+    { question: "Find the median of: 10, 20, 30, 40, 50", options: [10, 20, 30, 40], answer: 30 },
+    { question: "If sin 30° = x, then x is?", options: ["1/2", "√3/2", "1", "0"], answer: "1/2" },
+    { question: "Find the volume of a cube with side 5 cm.", options: [100, 125, 150, 200], answer: 125 },
+    { question: "Find the value of 3⁴.", options: [81, 64, 72, 90], answer: 81 },
+    { question: "The sum of the first 10 natural numbers is?", options: [50, 55, 60, 65], answer: 55 },
+    { question: "A number is increased by 20% and then decreased by 20%. What is the final percentage change?", options: ["No change", "1% decrease", "4% decrease", "4% increase"], answer: "4% decrease" },
+    { question: "Find the LCM of 12 and 18.", options: [24, 36, 48, 60], answer: 36 },
+    { question: "A square has a diagonal of 10 cm. Find its area.", options: [25, 50, 75, 100], answer: 50 },
+    { question: "The cost price of a product is ₹800, and the selling price is ₹960. Find the profit percentage.", options: [10, 15, 20, 25], answer: 20 },
+    { question: "Find the probability of getting a 4 when rolling a die.", options: ["1/6", "1/4", "1/3", "1/2"], answer: "1/6" },
+    { question: "Solve: 3x - 4 = 2x + 6. Find x.", options: [8, 9, 10, 11], answer: 10 },
+    { question: "What is the sum of exterior angles of any polygon?", options: [180, 270, 360, 540], answer: 360 },
+    { question: "If log 100 = x, find x.", options: [0, 1, 2, 3], answer: 2 }
+        ];
+        
+        let selectedQuestions, currentQuestionIndex, score;
+        
+        function startQuiz() {
+            selectedQuestions = [...questions].sort(() => 0.5 - Math.random()).slice(0, 10);
+            currentQuestionIndex = 0;
+            score = 0;
+            loadQuestion();
+        }
+        
+        function loadQuestion() {
+            const currentQuestion = selectedQuestions[currentQuestionIndex];
+            document.getElementById("question").textContent = currentQuestion.question;
+            const optionsContainer = document.getElementById("options");
+            optionsContainer.innerHTML = "";
+            currentQuestion.options.forEach(option => {
+                const button = document.createElement("button");
+                button.textContent = option;
+                button.onclick = () => checkAnswer(option, button);
+                optionsContainer.appendChild(button);
+            });
+            document.getElementById("nextBtn").style.display = "none";
+        }
+        
+        function checkAnswer(selectedOption, button) {
+            const currentQuestion = selectedQuestions[currentQuestionIndex];
+            const optionsButtons = document.querySelectorAll(".options button");
+            
+            if (selectedOption === currentQuestion.answer) {
+                button.classList.add("correct");
+                score++;
+            } else {
+                button.classList.add("wrong");
+                optionsButtons.forEach(btn => {
+                    if (btn.textContent == currentQuestion.answer) {
+                        btn.classList.add("correct");
+                    }
+                });
+            }
+            document.getElementById("nextBtn").style.display = "block";
+        }
+        
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < selectedQuestions.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+        
+        function showResult() {
+            document.getElementById("quiz").style.display = "none";
+            const resultContainer = document.getElementById("result");
+            resultContainer.style.display = "block";
+            resultContainer.innerText = `You scored ${score} out of 10!`;
+            resultContainer.style.color = "white";
+            const medalImage = document.getElementById("medal");
+            if (score >= 8) {
+                medalImage.src = "https://thumbs.dreamstime.com/b/congratulation-golden-medal-vector-congratulations-celebration-text-background-191982509.jpg";
+            } else if (score >= 5) {
+                medalImage.src = "https://img.freepik.com/premium-vector/realistic-silver-award-medal-with-red-ribbons-engraved-winner-s-cup-premium-badge-winners-achievements_88188-4044.jpg";
+            } else {
+                medalImage.src = "https://sourcingandsupplychain.com/wp-content/uploads/2020/06/better-luck-next-time.png";
+            }
+            medalImage.style.display = "block";
+           
+        }
+        
+        startQuiz();
+    </script>
+</body>
+</html>

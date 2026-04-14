@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Selection</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-image:url( "https://img.freepik.com/free-psd/3d-rendering-questions-background_23-2151455632.jpg");
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-size: cover;    /* Ensures the image covers the full screen */
+    background-position: center; /* Centers the image */
+    background-repeat: no-repeat; /* Prevents repeating */
+    height: 100vh; /* Full screen height */
+    margin: 0;
+        }
+        .quiz-box {
+            background-color: #ae0147;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 35px;
+            margin-bottom: 20px;
+            width: 500px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .back-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #c4024f;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 28px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: background 0.3s ease;
+}
+
+.back-button:hover {
+    background-color: #021d3b;
+}
+
+        .quote {
+            font-size: 25px;
+            font-style: italic;
+        }
+        .class-box {
+            width: 200px;
+            padding: 15px;
+            margin: 10px;
+            text-align: center;
+            font-size: 22px;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .class-box:nth-child(1) { background-color: #ff4757; }
+        .class-box:nth-child(2) { background-color: #701abc; }
+        .class-box:nth-child(3) { background-color: #f39c12; }
+        .class-box:nth-child(4) { background-color: #291730; }
+        .class-box:nth-child(5) { background-color: #3ce775; }
+        .class-box:nth-child(6) { background-color: #3ce7cd; }
+        .class-box:nth-child(7) { background-color: #a83ce7; }
+
+    </style>
+</head>
+<body>
+    <a href="/back" class="back-button">← Back</a>
+
+    <div class="quiz-box">
+        Quiz
+        <div class="quote">“Mathematics is the music of reason.”</div>
+    </div>
+    
+    <div class="class-box" onclick="location.href='/a'">Class 1, 2, 3</div>
+    <div class="class-box" onclick="location.href='/b'">Class 4, 5, 6</div>
+    <div class="class-box" onclick="location.href='/c'">Class 7, 8, 9, 10</div>
+    <div class="class-box" onclick="location.href='/d'">Class 11, 12</div>
+    <div class="class-box" onclick="location.href='/e'">College Students</div>
+</body>
+</html>

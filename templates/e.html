@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maths Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-size: cover; 
+            background-position: center; /* Centers the image */
+    background-repeat: no-repeat; /* Prevents repeating */
+    height: 100vh; /* Full screen height */
+    margin: 0;
+            background-image: url("https://img.freepik.com/free-vector/background-pixel-rain-abstract_23-2148374183.jpg?t=st=1741770150~exp=1741773750~hmac=002ef25b19afae76b70b58f6eb219921d4e61aa574746ab8f7d10fad68b45af4&w=1380");
+        }
+        .quiz-container {
+            width: 50%;
+            margin: auto;
+            padding: 20px;
+            background: #98cfd4;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin-top: 50px;
+        }
+        .options button {
+            display: block;
+            width: 100%;
+            margin: 10px 0;
+            padding: 10px;
+            font-size: 18px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .correct {
+            background-color:rgb(46, 231, 46);
+        }
+        .wrong {
+            background-color: rgb(248, 89, 89);
+        }
+        .next-btn {
+            display: none;
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 5px;
+            background-color: blue;
+            color: white;
+           
+            
+        }
+        .result {
+            display: none;
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        .medal {
+            width: 500px;
+    margin-left: 500px;
+    height: 500px;
+    margin-top: 80px;
+            display: none;
+        }
+        .back-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: background 0.3s ease;
+}
+
+.back-button:hover {
+    background-color: #0056b3;
+}
+    </style>
+</head>
+<body>
+    <a href="/return" class="back-button">Return</a>
+
+    <div class="quiz-container" id="quiz">
+        <h1>Maths Quiz</h1>
+        <p id="question">Question will appear here</p>
+        <div class="options" id="options"></div>
+        <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Next</button>
+    </div>
+    <div class="result" id="result"></div>
+    <img id="medal" class="medal" src="" alt="Medal">
+    <script>
+        const questions = [
+        { question: "Evaluate: lim x→∞ (x / (x+1))", options: [1, 0, "infinity", -1], answer: 1 },
+    { question: "Find the derivative of f(x) = e^(3x).", options: ["3e^(3x)", "e^(3x)", "x e^(3x)", "3x e^(3x)"], answer: "3e^(3x)" },
+    { question: "Solve: ∫ x² dx.", options: ["x³/3 + C", "x²/2 + C", "x³ + C", "3x² + C"], answer: "x³/3 + C" },
+    { question: "Find the determinant of A = [2 1; 4 3].", options: [2, 3, 4, -2], answer: 2 },
+    { question: "Solve the differential equation dy/dx = 2x.", options: ["x² + C", "2x² + C", "x + C", "2x + C"], answer: "x² + C" },
+    { question: "Find the eigenvalues of A = [1 2; 2 1].", options: ["3, -1", "1, 2", "4, -2", "0, 2"], answer: "3, -1" },
+    { question: "Find the Taylor series of e^x at x=0.", options: ["1 + x + x²/2! + x³/3! + ...", "x + x²/2 + x³/3 + ...", "1 + x²/2! + x³/3! + ...", "x + x² + x³ + ..."], answer: "1 + x + x²/2! + x³/3! + ..." },
+    { question: "If A is a 3×3 matrix with det(A) = 5, find det(2A).", options: [10, 15, 40, 40], answer: 40 },
+    { question: "Find the Fourier series expansion of f(x) = x in (-π, π).", options: ["Σ (sin nx)/n", "Σ (cos nx)/n", "Σ (sin nx) * n", "Σ (cos nx) * n"], answer: "Σ (sin nx)/n" },
+    { question: "What is the residue of f(z) = 1/(z² + 1) at z = i?", options: ["1/2i", "1/i", "-1/2i", "i"], answer: "1/2i" },
+    { question: "Find the Laplace transform of f(t) = e^(-2t).", options: ["1/(s+2)", "1/(s-2)", "s/(s+2)", "1/(s²+4)"], answer: "1/(s+2)" },
+    { question: "If X is normally distributed with mean 0 and variance 1, what is P(X < 0)?", options: ["0.5", "0.25", "0.75", "1"], answer: "0.5" },
+    { question: "Evaluate: ∫ (1/x) dx.", options: ["ln |x| + C", "x ln x + C", "x²/2 + C", "e^x + C"], answer: "ln |x| + C" },
+    { question: "Solve: ∇ × (∇φ) = ?", options: ["0", "∇φ", "φ", "1"], answer: "0" },
+    { question: "Find the inverse Laplace transform of 1/(s+3).", options: ["e^(-3t)", "e^(3t)", "1-e^(-3t)", "t e^(-3t)"], answer: "e^(-3t)" },
+    { question: "If A and B are independent, then P(A|B) is?", options: ["P(A)", "P(B)", "P(A)P(B)", "P(A)/P(B)"], answer: "P(A)" },
+    { question: "Find the Jacobian of the transformation from (x, y) to (r, θ).", options: ["r", "1/r", "θ", "1"], answer: "r" },
+    { question: "Solve: d²y/dx² + y = 0.", options: ["A cos x + B sin x", "Ae^x + Be^(-x)", "Ax + B", "A sin x + B cos x"], answer: "A cos x + B sin x" },
+    { question: "Find the radius of convergence for Σ (xⁿ/n!).", options: ["∞", "0", "1", "e"], answer: "∞" },
+    { question: "Solve the characteristic equation: λ² - 5λ + 6 = 0.", options: ["2, 3", "1, 5", "3, 6", "0, 2"], answer: "2, 3" },
+    { question: "Find the curl of F = (y, -x, 0).", options: ["(0, 0, -2)", "(0, 0, 2)", "(2, 0, 0)", "(0, 2, 0)"], answer: "(0, 0, -2)" },
+    { question: "Solve: ∫ (sin x) dx.", options: ["-cos x + C", "cos x + C", "tan x + C", "-sin x + C"], answer: "-cos x + C" },
+    { question: "Find the rank of A = [1 2; 3 6].", options: [1, 2, 0, 3], answer: 1 },
+    { question: "Find the eigenvectors of A = [2 0; 0 3].", options: ["(1,0) and (0,1)", "(0,1) and (1,1)", "(1,1) and (-1,1)", "(2,3) and (3,2)"], answer: "(1,0) and (0,1)" },
+    { question: "Solve: ∫ dx/(x² + 1).", options: ["tan⁻¹x + C", "sin⁻¹x + C", "cos⁻¹x + C", "ln(x²+1) + C"], answer: "tan⁻¹x + C" },
+    { question: "Find the Jordan form of A = [1 1; 0 1].", options: ["[1 1; 0 1]", "[1 0; 0 1]", "[0 1; 1 0]", "[1 0; 0 0]"], answer: "[1 1; 0 1]" },
+    { question: "Find the Green's function for d²y/dx² = δ(x).", options: ["|x|", "x²", "e^x", "x"], answer: "|x|" },
+    { question: "Solve the wave equation: ∂²u/∂t² = c² ∂²u/∂x².", options: ["u(x,t) = f(x-ct) + g(x+ct)", "u(x,t) = f(x+ct) + g(x-ct)", "u(x,t) = f(x,t) + g(x,t)", "u(x,t) = x + ct"], answer: "u(x,t) = f(x-ct) + g(x+ct)" }
+        ];
+        
+        let selectedQuestions, currentQuestionIndex, score;
+        
+        function startQuiz() {
+            selectedQuestions = [...questions].sort(() => 0.5 - Math.random()).slice(0, 10);
+            currentQuestionIndex = 0;
+            score = 0;
+            loadQuestion();
+        }
+        
+        function loadQuestion() {
+            const currentQuestion = selectedQuestions[currentQuestionIndex];
+            document.getElementById("question").textContent = currentQuestion.question;
+            const optionsContainer = document.getElementById("options");
+            optionsContainer.innerHTML = "";
+            currentQuestion.options.forEach(option => {
+                const button = document.createElement("button");
+                button.textContent = option;
+                button.onclick = () => checkAnswer(option, button);
+                optionsContainer.appendChild(button);
+            });
+            document.getElementById("nextBtn").style.display = "none";
+        }
+        
+        function checkAnswer(selectedOption, button) {
+            const currentQuestion = selectedQuestions[currentQuestionIndex];
+            const optionsButtons = document.querySelectorAll(".options button");
+            
+            if (selectedOption === currentQuestion.answer) {
+                button.classList.add("correct");
+                score++;
+            } else {
+                button.classList.add("wrong");
+                optionsButtons.forEach(btn => {
+                    if (btn.textContent == currentQuestion.answer) {
+                        btn.classList.add("correct");
+                    }
+                });
+            }
+            document.getElementById("nextBtn").style.display = "block";
+        }
+        
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < selectedQuestions.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+        
+        function showResult() {
+            document.getElementById("quiz").style.display = "none";
+            const resultContainer = document.getElementById("result");
+            resultContainer.style.display = "block";
+            resultContainer.innerText = `You scored ${score} out of 10!`;
+            resultContainer.style.color = "white";
+            const medalImage = document.getElementById("medal");
+            if (score >= 8) {
+                medalImage.src = "https://thumbs.dreamstime.com/b/congratulation-golden-medal-vector-congratulations-celebration-text-background-191982509.jpg";
+            } else if (score >= 5) {
+                medalImage.src = "https://img.freepik.com/premium-vector/realistic-silver-award-medal-with-red-ribbons-engraved-winner-s-cup-premium-badge-winners-achievements_88188-4044.jpg";
+            } else {
+                medalImage.src = "https://sourcingandsupplychain.com/wp-content/uploads/2020/06/better-luck-next-time.png";
+            }
+            medalImage.style.display = "block";
+           
+        }
+        
+        startQuiz();
+    </script>
+</body>
+</html>

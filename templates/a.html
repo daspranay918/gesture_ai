@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maths Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-size: cover;    /* Ensures the image covers the full screen */
+    background-position: center; /* Centers the image */
+    background-repeat: no-repeat; /* Prevents repeating */
+    height: 100vh; /* Full screen height */
+    margin: 0;
+            background-image: url("https://img.freepik.com/free-vector/background-pixel-rain-abstract_23-2148374183.jpg?t=st=1741770150~exp=1741773750~hmac=002ef25b19afae76b70b58f6eb219921d4e61aa574746ab8f7d10fad68b45af4&w=1380");
+        }
+        .quiz-container {
+            width: 50%;
+            margin: auto;
+            padding: 20px;
+            background: #98cfd4;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin-top: 50px;
+        }
+        .options button {
+            display: block;
+            width: 100%;
+            margin: 10px 0;
+            padding: 10px;
+            font-size: 18px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .correct {
+            background-color: rgb(46, 231, 46);
+        }
+        .wrong {
+            background-color: rgb(248, 89, 89);
+        }
+        .next-btn {
+            display: none;
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 5px;
+            background-color: blue;
+            color: white;
+        }
+        .result {
+            display: none;
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        .medal {
+            width: 500px;
+    margin-left: 500px;
+    height: 500px;
+    margin-top: 80px;
+            display: none;
+        }
+        .back-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: background 0.3s ease;
+}
+
+.back-button:hover {
+    background-color: #0056b3;
+}
+    </style>
+</head>
+<body>
+    <a href="/return" class="back-button">Return</a>
+
+    <div class="quiz-container" id="quiz">
+        <h1>Maths Quiz</h1>
+        <p id="question">Question will appear here</p>
+        <div class="options" id="options"></div>
+        <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Next</button>
+    </div>
+    <div class="result" id="result"></div>
+    <img id="medal" class="medal" src="" alt="Medal">
+    <script>
+        const questions = [
+        { question: "What is 2 + 3?", options: [4, 5, 6, 7], answer: 5 },
+    { question: "What is 10 - 4?", options: [4, 5, 6, 7], answer: 6 },
+    { question: "Which number comes after 7?", options: [6, 7, 8, 9], answer: 8 },
+    { question: "How many sides does a triangle have?", options: [2, 3, 4, 5], answer: 3 },
+    { question: "What is 5 + 4?", options: [8, 9, 10, 11], answer: 9 },
+    { question: "What is 8 - 3?", options: [3, 4, 5, 6], answer: 5 },
+    { question: "Which is greater? 12 or 15", options: [12, 13, 14, 15], answer: 15 },
+    { question: "Which is smaller? 9 or 6", options: [9, 7, 6, 8], answer: 6 },
+    { question: "How many legs does a cat have?", options: [2, 3, 4, 5], answer: 4 },
+    { question: "What is 3 + 7?", options: [8, 9, 10, 11], answer: 10 },
+    { question: "What is 15 - 6?", options: [7, 8, 9, 10], answer: 9 },
+    { question: "How many sides does a square have?", options: [3, 4, 5, 6], answer: 4 },
+    { question: "What is 20 + 5?", options: [22, 23, 24, 25], answer: 25 },
+    { question: "If you have 5 apples and eat 2, how many are left?", options: [2, 3, 4, 5], answer: 3 },
+    { question: "What is 30 - 10?", options: [15, 20, 25, 30], answer: 20 },
+    { question: "How many corners does a rectangle have?", options: [2, 3, 4, 5], answer: 4 },
+    { question: "Which number is the largest? 22, 18, 25, 19", options: [18, 19, 22, 25], answer: 25 },
+    { question: "What is 4 × 2?", options: [6, 7, 8, 9], answer: 8 },
+    { question: "What is 9 ÷ 3?", options: [2, 3, 4, 5], answer: 3 },
+    { question: "A clock shows 12:00. What time is it?", options: ["Noon", "Midnight", "Evening", "Morning"], answer: "Noon" },
+    { question: "Which is a bigger number? 45 or 54", options: [45, 46, 47, 54], answer: 54 },
+    { question: "Which is an even number? 5, 7, 10, 11", options: [5, 7, 10, 11], answer: 10 },
+    { question: "What is 5 × 3?", options: [10, 12, 15, 20], answer: 15 },
+    { question: "A triangle has how many corners?", options: [2, 3, 4, 5], answer: 3 },
+    { question: "What is 6 + 9?", options: [14, 15, 16, 17], answer: 15 },
+    { question: "Which is smaller? 8 or 12", options: [8, 9, 10, 12], answer: 8 },
+    { question: "A box has 20 pencils, and you take 5. How many are left?", options: [12, 13, 14, 15], answer: 15 },
+    { question: "What is 7 × 2?", options: [12, 14, 16, 18], answer: 14 },
+    { question: "Which is a round shape?", options: ["Triangle", "Square", "Circle", "Rectangle"], answer: "Circle" }
+        ];
+        
+        let selectedQuestions, currentQuestionIndex, score;
+        
+        function startQuiz() {
+            selectedQuestions = [...questions].sort(() => 0.5 - Math.random()).slice(0, 10);
+            currentQuestionIndex = 0;
+            score = 0;
+            loadQuestion();
+        }
+        
+        function loadQuestion() {
+            const currentQuestion = selectedQuestions[currentQuestionIndex];
+            document.getElementById("question").textContent = currentQuestion.question;
+            const optionsContainer = document.getElementById("options");
+            optionsContainer.innerHTML = "";
+            currentQuestion.options.forEach(option => {
+                const button = document.createElement("button");
+                button.textContent = option;
+                button.onclick = () => checkAnswer(option, button);
+                optionsContainer.appendChild(button);
+            });
+            document.getElementById("nextBtn").style.display = "none";
+        }
+        
+        function checkAnswer(selectedOption, button) {
+            const currentQuestion = selectedQuestions[currentQuestionIndex];
+            const optionsButtons = document.querySelectorAll(".options button");
+            
+            if (selectedOption === currentQuestion.answer) {
+                button.classList.add("correct");
+                score++;
+            } else {
+                button.classList.add("wrong");
+                optionsButtons.forEach(btn => {
+                    if (btn.textContent == currentQuestion.answer) {
+                        btn.classList.add("correct");
+                    }
+                });
+            }
+            document.getElementById("nextBtn").style.display = "block";
+        }
+        
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < selectedQuestions.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+        
+        function showResult() {
+            document.getElementById("quiz").style.display = "none";
+            const resultContainer = document.getElementById("result");
+            resultContainer.style.display = "block";
+            resultContainer.innerText = `You scored ${score} out of 10!`;
+            resultContainer.style.color = "white";
+            const medalImage = document.getElementById("medal");
+            if (score >= 8) {
+                medalImage.src = "https://thumbs.dreamstime.com/b/congratulation-golden-medal-vector-congratulations-celebration-text-background-191982509.jpg";
+            } else if (score >= 5) {
+                medalImage.src = "https://img.freepik.com/premium-vector/realistic-silver-award-medal-with-red-ribbons-engraved-winner-s-cup-premium-badge-winners-achievements_88188-4044.jpg";
+            } else {
+                medalImage.src = "https://sourcingandsupplychain.com/wp-content/uploads/2020/06/better-luck-next-time.png";
+            }
+            medalImage.style.display = "block";
+           
+        }
+        
+        startQuiz();
+    </script>
+</body>
+</html>

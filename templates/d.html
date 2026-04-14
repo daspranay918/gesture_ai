@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maths Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-size: cover; 
+            background-position: center; /* Centers the image */
+    background-repeat: no-repeat; /* Prevents repeating */
+    height: 100vh; /* Full screen height */
+    margin: 0;
+            background-image: url("https://img.freepik.com/free-vector/background-pixel-rain-abstract_23-2148374183.jpg?t=st=1741770150~exp=1741773750~hmac=002ef25b19afae76b70b58f6eb219921d4e61aa574746ab8f7d10fad68b45af4&w=1380");
+        }
+        .quiz-container {
+            width: 50%;
+            margin: auto;
+            padding: 20px;
+            background: #98cfd4;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin-top: 50px;
+        }
+        .options button {
+            display: block;
+            width: 100%;
+            margin: 10px 0;
+            padding: 10px;
+            font-size: 18px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .correct {
+            background-color: rgb(46, 231, 46);
+        }
+        .wrong {
+            background-color:rgb(248, 89, 89);
+        }
+        .next-btn {
+            display: none;
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 5px;
+            background-color: blue;
+            color: white;
+        }
+        .result {
+            display: none;
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        .medal {
+            width: 500px;
+    margin-left: 500px;
+    height: 500px;
+    margin-top: 80px;
+            display: none;
+        }
+        .back-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: background 0.3s ease;
+}
+
+.back-button:hover {
+    background-color: #0056b3;
+}
+    </style>
+</head>
+<body>
+    <a href="/return" class="back-button">Return</a>
+
+    <div class="quiz-container" id="quiz">
+        <h1>Maths Quiz</h1>
+        <p id="question">Question will appear here</p>
+        <div class="options" id="options"></div>
+        <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Next</button>
+    </div>
+    <div class="result" id="result"></div>
+    <img id="medal" class="medal" src="" alt="Medal">
+    <script>
+        const questions = [
+        { question: "Solve: lim x→0 (sin x / x)", options: [0, 1, "infinity", -1], answer: 1 },
+    { question: "If A = [1 2; 3 4], find det(A).", options: [-2, 2, -4, 4], answer: -2 },
+    { question: "Find the derivative of f(x) = x² + 3x + 5.", options: ["2x + 3", "x + 3", "x² + 3", "2x + 5"], answer: "2x + 3" },
+    { question: "Find ∫ x dx.", options: ["x²/2 + C", "x + C", "2x + C", "x² + C"], answer: "x²/2 + C" },
+    { question: "What is the probability of getting a sum of 7 when rolling two dice?", options: ["1/6", "1/12", "1/36", "5/36"], answer: "1/6" },
+    { question: "Find the value of cos 90°.", options: [0, 1, -1, "infinity"], answer: 0 },
+    { question: "Solve: d/dx (e^x).", options: ["e^x", "x e^x", "e^(x-1)", "xe^(x-1)"], answer: "e^x" },
+    { question: "Find the inverse of log x.", options: ["e^x", "ln x", "x^e", "e^(log x)"], answer: "e^x" },
+    { question: "If f(x) = x³ - 3x² + 4, find f'(x).", options: ["3x² - 6x", "3x² - 3", "3x - 6", "3x² + 6x"], answer: "3x² - 6x" },
+    { question: "Solve: ∫ (3x² - 2) dx.", options: ["x³ - 2x + C", "x³ + 2x + C", "3x³/3 - 2x + C", "3x²/2 - 2x + C"], answer: "x³ - 2x + C" },
+    { question: "Find the sum of an infinite geometric series with first term 5 and common ratio 1/2.", options: [5, 8, 10, 12], answer: 10 },
+    { question: "Find the derivative of ln x.", options: ["1/x", "x", "e^x", "ln x"], answer: "1/x" },
+    { question: "If A and B are independent events, then P(A ∩ B) is?", options: ["P(A) + P(B)", "P(A)P(B)", "P(A) / P(B)", "P(A) - P(B)"], answer: "P(A)P(B)" },
+    { question: "Solve: d²y/dx² of y = x⁴.", options: ["4x³", "12x²", "24x", "6x"], answer: "12x²" },
+    { question: "Find the derivative of cos x.", options: ["-sin x", "sin x", "-cos x", "tan x"], answer: "-sin x" },
+    { question: "Find ∫ sec²x dx.", options: ["tan x + C", "sec x + C", "cos x + C", "sin x + C"], answer: "tan x + C" },
+    { question: "Solve: (x + 2)(x - 3) = 0.", options: ["x = -2 or x = 3", "x = 2 or x = -3", "x = 3 or x = 3", "x = -3 or x = -2"], answer: "x = -2 or x = 3" },
+    { question: "If sin x = 3/5, find cos x.", options: ["4/5", "3/4", "5/3", "1/5"], answer: "4/5" },
+    { question: "Find the equation of a line passing through (2,3) with slope 4.", options: ["y = 4x - 5", "y = 4x + 3", "y = 4x - 8", "y = 4x + 2"], answer: "y = 4x - 5" },
+    { question: "Find the probability of getting at least one head in two coin flips.", options: ["1/2", "1/3", "3/4", "1"], answer: "3/4" },
+    { question: "Find the maximum value of f(x) = -x² + 4x + 5.", options: [7, 8, 9, 10], answer: 9 },
+    { question: "If A = [1 2; 3 4], find A⁻¹.", options: ["1/2 [-4 2; 3 -1]", "1/2 [4 -2; -3 1]", "1/2 [4 2; -3 -1]", "1/2 [-4 -2; 3 1]"], answer: "1/2 [-4 2; 3 -1]" },
+    { question: "Find the derivative of tan x.", options: ["sec²x", "cot x", "sin x", "-sin x"], answer: "sec²x" },
+    { question: "Evaluate: ∫ e^x dx.", options: ["e^x + C", "ln x + C", "x e^x + C", "e^(x-1) + C"], answer: "e^x + C" },
+    { question: "Find the determinant of A = [3 2; 1 4].", options: [10, 8, 6, 12], answer: 10 },
+    { question: "Solve: lim x→∞ (x / (x+1)).", options: [1, 0, "infinity", -1], answer: 1 },
+    { question: "Find the probability of drawing a king from a deck of 52 cards.", options: ["1/13", "1/26", "1/52", "4/13"], answer: "1/13" },
+    { question: "Find the solution of |x - 3| = 5.", options: ["x = 8 or x = -2", "x = 5 or x = -3", "x = 6 or x = -1", "x = 4 or x = -4"], answer: "x = 8 or x = -2" },
+    { question: "Solve: If f(x) = 3x + 2, find f⁻¹(x).", options: ["(x-2)/3", "(x+2)/3", "(x-3)/2", "(x+3)/2"], answer: "(x-2)/3" }
+    ];
+        let selectedQuestions, currentQuestionIndex, score;
+        
+        function startQuiz() {
+            selectedQuestions = [...questions].sort(() => 0.5 - Math.random()).slice(0, 10);
+            currentQuestionIndex = 0;
+            score = 0;
+            loadQuestion();
+        }
+        
+        function loadQuestion() {
+            const currentQuestion = selectedQuestions[currentQuestionIndex];
+            document.getElementById("question").textContent = currentQuestion.question;
+            const optionsContainer = document.getElementById("options");
+            optionsContainer.innerHTML = "";
+            currentQuestion.options.forEach(option => {
+                const button = document.createElement("button");
+                button.textContent = option;
+                button.onclick = () => checkAnswer(option, button);
+                optionsContainer.appendChild(button);
+            });
+            document.getElementById("nextBtn").style.display = "none";
+        }
+        
+        function checkAnswer(selectedOption, button) {
+            const currentQuestion = selectedQuestions[currentQuestionIndex];
+            const optionsButtons = document.querySelectorAll(".options button");
+            
+            if (selectedOption === currentQuestion.answer) {
+                button.classList.add("correct");
+                score++;
+            } else {
+                button.classList.add("wrong");
+                optionsButtons.forEach(btn => {
+                    if (btn.textContent == currentQuestion.answer) {
+                        btn.classList.add("correct");
+                    }
+                });
+            }
+            document.getElementById("nextBtn").style.display = "block";
+        }
+        
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < selectedQuestions.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+        
+        function showResult() {
+            document.getElementById("quiz").style.display = "none";
+            const resultContainer = document.getElementById("result");
+            resultContainer.style.display = "block";
+            resultContainer.innerText = `You scored ${score} out of 10!`;
+            resultContainer.style.color = "white";
+            
+            const medalImage = document.getElementById("medal");
+            if (score >= 8) {
+                medalImage.src = "https://thumbs.dreamstime.com/b/congratulation-golden-medal-vector-congratulations-celebration-text-background-191982509.jpg";
+            } else if (score >= 5) {
+                medalImage.src = "https://img.freepik.com/premium-vector/realistic-silver-award-medal-with-red-ribbons-engraved-winner-s-cup-premium-badge-winners-achievements_88188-4044.jpg";
+            } else {
+                medalImage.src = "https://sourcingandsupplychain.com/wp-content/uploads/2020/06/better-luck-next-time.png";
+            }
+            medalImage.style.display = "block";
+           
+        }
+        
+        startQuiz();
+    </script>
+</body>
+</html>
